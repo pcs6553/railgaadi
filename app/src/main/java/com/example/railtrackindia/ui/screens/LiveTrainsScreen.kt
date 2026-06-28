@@ -34,14 +34,14 @@ fun LiveTrainsScreen(
     val errorMessage by viewModel.errorMessage.collectAsState()
 
     Scaffold(
-        containerColor = Cream
+        containerColor = BgLightBlue
     ) { paddingValues ->
         Box(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
             Column {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Maroon)
+                        .background(DarkBlue)
                         .padding(top = 16.dp, bottom = 12.dp, start = 8.dp, end = 16.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -58,7 +58,7 @@ fun LiveTrainsScreen(
                 }
                 if (isLoading && trains.isEmpty()) {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(color = Maroon)
+                        CircularProgressIndicator(color = DarkBlue)
                     }
                 } else if (errorMessage != null && trains.isEmpty()) {
                     Text(
@@ -70,14 +70,14 @@ fun LiveTrainsScreen(
                     LazyColumn(modifier = Modifier.fillMaxSize()) {
                         items(trains) { train ->
                             ListItem(
-                                headlineContent = { Text(train.name, fontWeight = FontWeight.Bold, color = TextDark) },
-                                supportingContent = { Text(train.number, color = TextDark3) },
+                                headlineContent = { Text(train.name, fontWeight = FontWeight.Bold, color = DarkBlue) },
+                                supportingContent = { Text(train.number, color = Slate) },
                                 modifier = Modifier.clickable {
                                     navController.navigate(Screen.TrainDetail.createRoute(train.number))
                                 },
-                                colors = ListItemDefaults.colors(containerColor = Cream)
+                                colors = ListItemDefaults.colors(containerColor = BgLightBlue)
                             )
-                            HorizontalDivider(color = Cream3)
+                            HorizontalDivider(color = BorderBlue)
                         }
                     }
                 }

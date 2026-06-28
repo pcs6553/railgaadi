@@ -45,11 +45,11 @@ fun TrainDetailScreen(
     val isCachedData by viewModel.isCachedData.collectAsState()
 
     Scaffold(
-        containerColor = Cream
+        containerColor = BgLightBlue
     ) { paddingValues ->
         Box(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
             if (isLoading && trainStatus == null) {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center), color = Maroon)
+                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center), color = DarkBlue)
             } else if (errorMessage != null && trainStatus == null) {
                 Column(
                     modifier = Modifier.align(Alignment.Center).padding(16.dp),
@@ -62,7 +62,7 @@ fun TrainDetailScreen(
                     Spacer(modifier = Modifier.height(16.dp))
                     Button(
                         onClick = { viewModel.loadTrainStatus(forceRefresh = true) },
-                        colors = ButtonDefaults.buttonColors(containerColor = Maroon)
+                        colors = ButtonDefaults.buttonColors(containerColor = DarkBlue)
                     ) {
                         Text("Retry")
                     }
@@ -74,7 +74,7 @@ fun TrainDetailScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(Maroon)
+                            .background(DarkBlue)
                             .padding(top = 16.dp, bottom = 12.dp, start = 8.dp, end = 16.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -105,12 +105,12 @@ fun TrainDetailScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(100.dp)
-                            .background(Cream3),
+                            .background(BorderBlue),
                         contentAlignment = Alignment.Center
                     ) {
                         Button(
                             onClick = { navController.navigate(Screen.Map.createRoute(trainNumber)) },
-                            colors = ButtonDefaults.buttonColors(containerColor = Maroon)
+                            colors = ButtonDefaults.buttonColors(containerColor = DarkBlue)
                         ) {
                             Icon(Icons.Default.LocationOn, contentDescription = null, tint = Color.White)
                             Spacer(modifier = Modifier.width(8.dp))
@@ -125,14 +125,14 @@ fun TrainDetailScreen(
                             .padding(16.dp),
                         colors = CardDefaults.cardColors(containerColor = Color.White),
                         shape = RoundedCornerShape(16.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Cream3),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, BorderBlue),
                         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                     ) {
                         Column {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(Maroon)
+                                    .background(DarkBlue)
                                     .padding(horizontal = 16.dp, vertical = 12.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
@@ -143,7 +143,7 @@ fun TrainDetailScreen(
                                 }
                                 Column(horizontalAlignment = Alignment.End) {
                                     val isLate = status.delayMinutes > 10
-                                    val statusColor = if (isLate) Red else Green2
+                                    val statusColor = if (isLate) ErrorRed else GreenText
                                     val statusText = if (isLate) "LATE ${status.delayMinutes} MIN" else "ON TIME"
                                     
                                     Box(
@@ -178,7 +178,7 @@ fun TrainDetailScreen(
                         text = "🗺 Live Route · ${status.route.size} stations",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
-                        color = TextDark,
+                        color = DarkBlue,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                     )
 
@@ -207,13 +207,13 @@ fun MetaChip(text: String) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(Cream2)
+            .background(BgBlue)
             .padding(horizontal = 10.dp, vertical = 5.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Default.Info, contentDescription = null, tint = TextDark3, modifier = Modifier.size(12.dp))
+            Icon(Icons.Default.Info, contentDescription = null, tint = Slate, modifier = Modifier.size(12.dp))
             Spacer(modifier = Modifier.width(4.dp))
-            Text(text = text, color = TextDark2, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text(text = text, color = DarkBlue2, fontSize = 11.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -236,7 +236,7 @@ fun StationTimelineItem(stop: RouteStop, isLast: Boolean, isPassed: Boolean, isC
                 Box(
                     modifier = Modifier
                         .size(20.dp)
-                        .background(Saffron, CircleShape)
+                        .background(Cyan, CircleShape)
                         .padding(4.dp)
                 ) {
                     Box(modifier = Modifier.fillMaxSize().background(Color.White, CircleShape))
@@ -245,8 +245,8 @@ fun StationTimelineItem(stop: RouteStop, isLast: Boolean, isPassed: Boolean, isC
                 Box(
                     modifier = Modifier
                         .size(14.dp)
-                        .background(if (isPassed) Maroon else Color.White, CircleShape)
-                        .border(2.5.dp, if (isPassed) Maroon else Cream3, CircleShape)
+                        .background(if (isPassed) DarkBlue else Color.White, CircleShape)
+                        .border(2.5.dp, if (isPassed) DarkBlue else BorderBlue, CircleShape)
                 )
             }
             
@@ -254,7 +254,7 @@ fun StationTimelineItem(stop: RouteStop, isLast: Boolean, isPassed: Boolean, isC
                 Spacer(modifier = Modifier.height(4.dp))
                 Canvas(modifier = Modifier.width(2.dp).weight(1f).defaultMinSize(minHeight = 40.dp)) {
                     drawLine(
-                        color = if (isPassed && !isCurrent) Maroon else Cream3,
+                        color = if (isPassed && !isCurrent) DarkBlue else BorderBlue,
                         start = Offset(size.width / 2, 0f),
                         end = Offset(size.width / 2, size.height),
                         strokeWidth = size.width
@@ -272,9 +272,9 @@ fun StationTimelineItem(stop: RouteStop, isLast: Boolean, isPassed: Boolean, isC
                 .padding(start = 10.dp, top = 10.dp, bottom = 10.dp)
         ) {
             val nameColor = when {
-                isCurrent -> Saffron2
-                isPassed -> TextDark3
-                else -> TextDark
+                isCurrent -> Cyan2
+                isPassed -> Slate
+                else -> DarkBlue
             }
             Text(
                 text = stop.stationName,
@@ -284,21 +284,21 @@ fun StationTimelineItem(stop: RouteStop, isLast: Boolean, isPassed: Boolean, isC
             )
             Text(
                 text = "${stop.stationCode} · ${stop.distance} km",
-                color = if (isCurrent) Saffron2 else TextDark3,
+                color = if (isCurrent) Cyan2 else Slate,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Medium
             )
             
             Row(modifier = Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (stop.scheduledArrival != null) {
-                    Text(text = "Arr: ${stop.scheduledArrival.take(5)}", fontSize = 11.sp, color = TextDark2)
+                    Text(text = "Arr: ${stop.scheduledArrival.take(5)}", fontSize = 11.sp, color = DarkBlue2)
                 }
                 if (stop.scheduledDeparture != null) {
-                    Text(text = "Dep: ${stop.scheduledDeparture.take(5)}", fontSize = 11.sp, color = TextDark2)
+                    Text(text = "Dep: ${stop.scheduledDeparture.take(5)}", fontSize = 11.sp, color = DarkBlue2)
                 }
                 if (stop.platform != null) {
-                    Box(modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(Cream2).padding(horizontal = 7.dp, vertical = 2.dp)) {
-                        Text(text = "Pf ${stop.platform}", fontSize = 10.sp, color = TextDark3, fontWeight = FontWeight.Bold)
+                    Box(modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(BgBlue).padding(horizontal = 7.dp, vertical = 2.dp)) {
+                        Text(text = "Pf ${stop.platform}", fontSize = 10.sp, color = Slate, fontWeight = FontWeight.Bold)
                     }
                 }
             }

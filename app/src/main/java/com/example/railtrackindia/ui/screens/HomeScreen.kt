@@ -17,6 +17,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -65,23 +66,23 @@ fun HomeScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Maroon)
+                    .background(Brush.linearGradient(listOf(DarkBlue, Cyan)))
                     .padding(horizontal = 16.dp, vertical = 14.dp)
             ) {
                 Text(
                     text = "Find Trains",
-                    color = Cream,
+                    color = Color.White,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = "Search by route or train number",
-                    color = Cream.copy(alpha = 0.75f),
+                    color = Color.White.copy(alpha = 0.75f),
                     fontSize = 10.sp
                 )
             }
         },
-        containerColor = Cream
+        containerColor = BgLightBlue
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -105,9 +106,9 @@ fun HomeScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White),
+                colors = CardDefaults.cardColors(containerColor = CardWhite),
                 shape = RoundedCornerShape(14.dp),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Cream3),
+                border = androidx.compose.foundation.BorderStroke(2.dp, BorderBlue),
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
                 Column {
@@ -120,7 +121,7 @@ fun HomeScreen(
                                 onSuggestionSelect = viewModel::setFromStation,
                                 placeholder = "From: New Delhi (NDLS)"
                             )
-                            HorizontalDivider(color = Cream3)
+                            HorizontalDivider(color = BorderBlue)
                             StationAutocompleteField(
                                 query = toStation,
                                 onQueryChange = viewModel::onToStationQueryChanged,
@@ -183,7 +184,7 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp)
                     .height(48.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Maroon),
+                colors = ButtonDefaults.buttonColors(containerColor = DarkBlue),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Icon(Icons.Default.Search, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
@@ -193,7 +194,7 @@ fun HomeScreen(
 
             if (isSearching) {
                 Box(modifier = Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = Maroon)
+                    CircularProgressIndicator(color = DarkBlue)
                 }
             } else if (selectedTab == 0 && routeSearchResults.isNotEmpty()) {
                 val fromCode = fromStation.split(" - ").firstOrNull() ?: fromStation
@@ -202,7 +203,7 @@ fun HomeScreen(
                     text = "Trains between $fromCode and $toCode", 
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp), 
                     fontWeight = FontWeight.Bold, 
-                    color = Maroon
+                    color = DarkBlue
                 )
                 LazyColumn(modifier = Modifier.weight(1f)) {
                     items(routeSearchResults) { result ->
@@ -212,9 +213,9 @@ fun HomeScreen(
                                 viewModel.onTrainSelected(result.number, result.name)
                                 navController.navigate(Screen.TrainDetail.createRoute(result.number))
                             },
-                            colors = ListItemDefaults.colors(containerColor = Cream)
+                            colors = ListItemDefaults.colors(containerColor = CardWhite)
                         )
-                        HorizontalDivider(color = Cream3)
+                        HorizontalDivider(color = BorderBlue)
                     }
                 }
             } else if (searchQuery.isNotEmpty() && selectedTab != 0) {
@@ -226,9 +227,9 @@ fun HomeScreen(
                                 viewModel.onTrainSelected(result.number, result.name)
                                 navController.navigate(Screen.TrainDetail.createRoute(result.number))
                             },
-                            colors = ListItemDefaults.colors(containerColor = Cream)
+                            colors = ListItemDefaults.colors(containerColor = CardWhite)
                         )
-                        HorizontalDivider(color = Cream3)
+                        HorizontalDivider(color = BorderBlue)
                     }
                 }
             } else {
@@ -240,8 +241,8 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Popular Trains", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextDark)
-                    Text("See all", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Saffron, modifier = Modifier.clickable {})
+                    Text("Popular Trains", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = DarkBlue)
+                    Text("See all", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Cyan, modifier = Modifier.clickable {})
                 }
                 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -264,8 +265,8 @@ fun HomeScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Recent Searches", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextDark)
-                        Text("Clear", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Saffron, modifier = Modifier.clickable {})
+                        Text("Recent Searches", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = DarkBlue)
+                        Text("Clear", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Cyan, modifier = Modifier.clickable {})
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     
@@ -286,14 +287,14 @@ fun RowScope.TabButton(text: String, active: Boolean, onClick: () -> Unit) {
         modifier = Modifier
             .weight(1f)
             .clip(RoundedCornerShape(10.dp))
-            .background(if (active) Maroon else Color.White)
+            .background(if (active) DarkBlue else CardWhite)
             .clickable { onClick() }
             .padding(vertical = 9.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = text,
-            color = if (active) Color.White else TextDark3,
+            color = if (active) Color.White else Slate,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold
         )
@@ -340,7 +341,7 @@ fun StationAutocompleteField(
             ) {
                 suggestions.forEach { station ->
                     DropdownMenuItem(
-                        text = { Text("${station.name} (${station.code})", color = TextDark) },
+                        text = { Text("${station.name} (${station.code})", color = DarkBlue) },
                         onClick = {
                             onSuggestionSelect(station)
                             expanded = false
@@ -356,15 +357,15 @@ fun StationAutocompleteField(
 fun QuickChip(num: String, name: String, navController: NavController) {
     Surface(
         shape = RoundedCornerShape(10.dp),
-        border = androidx.compose.foundation.BorderStroke(1.5.dp, Cream3),
-        color = Color.White,
+        border = androidx.compose.foundation.BorderStroke(1.5.dp, BorderBlue),
+        color = CardWhite,
         modifier = Modifier.clickable {
             navController.navigate(Screen.TrainDetail.createRoute(num))
         }
     ) {
         Column(modifier = Modifier.padding(vertical = 8.dp, horizontal = 12.dp)) {
-            Text(num, color = Maroon, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-            Text(name, color = TextDark3, fontSize = 11.sp)
+            Text(num, color = DarkBlue, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            Text(name, color = Slate, fontSize = 11.sp)
         }
     }
 }
@@ -382,17 +383,17 @@ fun RecentSearchItem(num: String, name: String, navController: NavController) {
             modifier = Modifier
                 .size(36.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(Cream2),
+                .background(BgBlue),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Default.History, contentDescription = null, tint = TextDark3, modifier = Modifier.size(16.dp))
+            Icon(Icons.Default.History, contentDescription = null, tint = Slate, modifier = Modifier.size(16.dp))
         }
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(name, color = TextDark, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-            Text(num, color = TextDark3, fontSize = 12.sp)
+            Text(name, color = DarkBlue, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            Text(num, color = Slate, fontSize = 12.sp)
         }
         Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Color.LightGray, modifier = Modifier.size(14.dp))
     }
-    HorizontalDivider(color = Cream2)
+    HorizontalDivider(color = BorderBlue)
 }

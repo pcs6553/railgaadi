@@ -74,7 +74,7 @@ fun MapScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .shadow(8.dp)
-                        .background(Maroon)
+                        .background(DarkBlue)
                         .padding(16.dp)
                 ) {
                     Row(
@@ -86,7 +86,7 @@ fun MapScreen(
                             Box(
                                 modifier = Modifier
                                     .size(36.dp)
-                                    .background(Saffron, RoundedCornerShape(10.dp)),
+                                    .background(Cyan, RoundedCornerShape(10.dp)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text("🚂", fontSize = 18.sp)
@@ -100,7 +100,7 @@ fun MapScreen(
                         
                         Box(
                             modifier = Modifier
-                                .background(Green2, RoundedCornerShape(20.dp))
+                                .background(GreenText, RoundedCornerShape(20.dp))
                                 .padding(horizontal = 8.dp, vertical = 3.dp),
                             contentAlignment = Alignment.Center
                         ) {
@@ -137,7 +137,7 @@ fun MapScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Maroon2)
+                        .background(DarkBlue)
                         .padding(vertical = 8.dp)
                 ) {
                     StatItem("847", "TRAINS LIVE", Modifier.weight(1f))
@@ -158,11 +158,11 @@ fun MapScreen(
                 elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
             ) {
                 Column(modifier = Modifier.padding(10.dp)) {
-                    Text("TRAIN STATUS", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = TextDark3, letterSpacing = 0.5.sp)
+                    Text("TRAIN STATUS", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = Slate, letterSpacing = 0.5.sp)
                     Spacer(modifier = Modifier.height(6.dp))
-                    LegendItem(Green2, "On Time")
-                    LegendItem(Saffron, "Slight Delay")
-                    LegendItem(Red, "Late (30m+)")
+                    LegendItem(GreenText, "On Time")
+                    LegendItem(Cyan, "Slight Delay")
+                    LegendItem(ErrorRed, "Late (30m+)")
                 }
             }
         }
@@ -172,7 +172,7 @@ fun MapScreen(
 @Composable
 fun StatItem(num: String, lbl: String, modifier: Modifier) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier) {
-        Text(num, color = Saffron, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
+        Text(num, color = Cyan, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
         Text(lbl, color = Color.White.copy(alpha = 0.7f), fontSize = 9.sp, letterSpacing = 0.5.sp)
     }
 }
@@ -182,7 +182,7 @@ fun LegendItem(color: Color, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 4.dp)) {
         Box(modifier = Modifier.size(10.dp).background(color, CircleShape))
         Spacer(modifier = Modifier.width(6.dp))
-        Text(text, fontSize = 11.sp, color = TextDark)
+        Text(text, fontSize = 11.sp, color = DarkBlue)
     }
 }
 
@@ -190,7 +190,7 @@ fun LegendItem(color: Color, text: String) {
 fun BottomNavigationBar(navController: NavController) {
     NavigationBar(
         containerColor = Color.White,
-        contentColor = Maroon,
+        contentColor = DarkBlue,
         tonalElevation = 8.dp
     ) {
         NavigationBarItem(
@@ -202,7 +202,7 @@ fun BottomNavigationBar(navController: NavController) {
                     navController.navigate(Screen.GlobalMap.route) 
                 }
             },
-            colors = NavigationBarItemDefaults.colors(selectedIconColor = Maroon, selectedTextColor = Maroon, indicatorColor = Color.Transparent)
+            colors = NavigationBarItemDefaults.colors(selectedIconColor = DarkBlue, selectedTextColor = DarkBlue, indicatorColor = Color.Transparent)
         )
         NavigationBarItem(
             icon = { Icon(Icons.Default.Search, contentDescription = "Search") },
@@ -269,7 +269,7 @@ fun TrainMap(
             // Color based on delay
             val trainStop = trainStatus?.route?.find { it.stationCode == stop.code }
             val delay = trainStop?.delayArrival ?: trainStop?.delayDeparture ?: 0
-            val statusColor = if (delay > 30) Red.toArgb() else if (delay > 10) Saffron.toArgb() else Green2.toArgb()
+            val statusColor = if (delay > 30) ErrorRed.toArgb() else if (delay > 10) Cyan.toArgb() else GreenText.toArgb()
             
             val dotDrawable = android.graphics.drawable.GradientDrawable().apply {
                 shape = android.graphics.drawable.GradientDrawable.OVAL
@@ -296,7 +296,7 @@ fun TrainMap(
                     trainMarker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
                     trainMarker.title = "Train ${trainStatus.trainNumber}"
                     
-                    val color = if (trainStatus.delayMinutes > 30) Red.toArgb() else if (trainStatus.delayMinutes > 10) Saffron.toArgb() else Green2.toArgb()
+                    val color = if (trainStatus.delayMinutes > 30) ErrorRed.toArgb() else if (trainStatus.delayMinutes > 10) Cyan.toArgb() else GreenText.toArgb()
                     val arrowDrawable = ContextCompat.getDrawable(context, R.drawable.ic_train_arrow)?.mutate()
                     arrowDrawable?.setTint(color)
                     trainMarker.icon = arrowDrawable

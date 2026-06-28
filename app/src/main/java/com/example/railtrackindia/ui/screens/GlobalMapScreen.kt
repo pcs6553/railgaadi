@@ -12,6 +12,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
@@ -77,7 +78,7 @@ fun GlobalMapScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .shadow(8.dp)
-                        .background(Maroon)
+                        .background(Brush.linearGradient(listOf(DarkBlue, Cyan)))
                         .padding(16.dp)
                 ) {
                     Row(
@@ -89,7 +90,7 @@ fun GlobalMapScreen(
                             Box(
                                 modifier = Modifier
                                     .size(36.dp)
-                                    .background(Saffron, RoundedCornerShape(10.dp)),
+                                    .background(Cyan, RoundedCornerShape(10.dp)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text("🚂", fontSize = 18.sp)
@@ -103,7 +104,7 @@ fun GlobalMapScreen(
                         
                         Box(
                             modifier = Modifier
-                                .background(Green2, RoundedCornerShape(20.dp))
+                                .background(GreenText, RoundedCornerShape(20.dp))
                                 .padding(horizontal = 8.dp, vertical = 3.dp),
                             contentAlignment = Alignment.Center
                         ) {
@@ -140,7 +141,7 @@ fun GlobalMapScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Maroon2)
+                        .background(DarkBlue)
                         .padding(vertical = 8.dp)
                 ) {
                     StatItem(trainStatuses.size.toString(), "TRAINS VISIBLE", Modifier.weight(1f))
@@ -152,7 +153,7 @@ fun GlobalMapScreen(
             if (isLoading && trainStatuses.isEmpty()) {
                 CircularProgressIndicator(
                     modifier = Modifier.align(Alignment.Center),
-                    color = Maroon
+                    color = DarkBlue
                 )
             }
             
@@ -166,11 +167,11 @@ fun GlobalMapScreen(
                 elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
             ) {
                 Column(modifier = Modifier.padding(10.dp)) {
-                    Text("TRAIN STATUS", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = TextDark3, letterSpacing = 0.5.sp)
+                    Text("TRAIN STATUS", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = Slate, letterSpacing = 0.5.sp)
                     Spacer(modifier = Modifier.height(6.dp))
-                    LegendItem(Green2, "On Time")
-                    LegendItem(Saffron, "Slight Delay")
-                    LegendItem(Red, "Late (30m+)")
+                    LegendItem(GreenText, "On Time")
+                    LegendItem(WarningOrange, "Slight Delay")
+                    LegendItem(ErrorRed, "Late (30m+)")
                 }
             }
         }
@@ -199,7 +200,7 @@ fun CategorizedLiveTrainsList(trainStatuses: List<LiveTrainStatus>, navControlle
         
         if (trainStatuses.isEmpty()) {
             Box(modifier = Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Maroon)
+                CircularProgressIndicator(color = DarkBlue)
             }
         } else {
             androidx.compose.foundation.lazy.LazyColumn {
@@ -207,12 +208,12 @@ fun CategorizedLiveTrainsList(trainStatuses: List<LiveTrainStatus>, navControlle
                     item {
                         Text(
                             text = category.uppercase(),
-                            color = Maroon,
+                            color = DarkBlue,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(Cream2)
+                                .background(BorderBlue)
                                 .padding(horizontal = 16.dp, vertical = 6.dp)
                         )
                     }
@@ -222,12 +223,12 @@ fun CategorizedLiveTrainsList(trainStatuses: List<LiveTrainStatus>, navControlle
                             headlineContent = { Text("${status.trainNumber} - ${status.trainName}", fontWeight = FontWeight.Bold) },
                             supportingContent = { 
                                 val delayText = if (status.delayMinutes > 10) "Late by ${status.delayMinutes}m" else "On Time"
-                                Text(delayText, color = if (status.delayMinutes > 10) Red else Green2, fontWeight = FontWeight.Bold)
+                                Text(delayText, color = if (status.delayMinutes > 10) ErrorRed else GreenText, fontWeight = FontWeight.Bold)
                             },
                             modifier = Modifier.clickable { navController.navigate(Screen.TrainDetail.createRoute(status.trainNumber)) },
                             colors = ListItemDefaults.colors(containerColor = Color.White)
                         )
-                        HorizontalDivider(color = Cream3)
+                        HorizontalDivider(color = BorderBlue)
                     }
                 }
             }
@@ -266,7 +267,7 @@ fun GlobalTrainMap(
                         trainMarker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
                         trainMarker.title = "Train ${trainStatus.trainNumber} - ${trainStatus.trainName}"
                         
-                        val color = if (trainStatus.delayMinutes > 30) Red.toArgb() else if (trainStatus.delayMinutes > 10) Saffron.toArgb() else Green2.toArgb()
+                        val color = if (trainStatus.delayMinutes > 30) ErrorRed.toArgb() else if (trainStatus.delayMinutes > 10) WarningOrange.toArgb() else GreenText.toArgb()
                         val arrowDrawable = ContextCompat.getDrawable(context, R.drawable.ic_train_arrow)?.mutate()
                         arrowDrawable?.setTint(color)
                         trainMarker.icon = arrowDrawable

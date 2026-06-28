@@ -2,27 +2,30 @@ package com.example.railtrackindia.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Maroon = Color(0xFF8B0000)
-val Maroon2 = Color(0xFF6B0000)
-val Saffron = Color(0xFFFF6B00)
-val Saffron2 = Color(0xFFE55A00)
-val Cream = Color(0xFFFFF8F0)
-val Cream2 = Color(0xFFF5EBD8)
-val Cream3 = Color(0xFFEDD9BC)
-val Gold = Color(0xFFD4A017)
-val TextDark = Color(0xFF2C1810)
-val TextDark2 = Color(0xFF5C3D2E)
-val TextDark3 = Color(0xFF8A6552)
-val Green = Color(0xFF2E7D32)
-val Green2 = Color(0xFF43A047)
-val Red = Color(0xFFC62828)
+val DarkBlue = Color(0xFF0C4A6E)
+val Cyan = Color(0xFF0891b2)
+val SubTextBlue = Color(0xFF0369A1)
+val Slate = Color(0xFF64748B)
+
+val BgLightBlue = Color(0xFFF0F9FF)
+val BgBlue = Color(0xFFE6F7FF)
+val BorderBlue = Color(0xFFBAE6FD)
+val CardWhite = Color(0xFFFFFFFF)
+
+val GreenText = Color(0xFF166534)
+val GreenBg = Color(0xFFDCFCE7)
+
+val RedText = Color(0xFFB91C1C)
+val RedBg = Color(0xFFFEE2E2)
 
 // Semantic colors
-val BackgroundLight = Cream
-val SurfaceLight = Color.White
-val TextPrimaryLight = TextDark
-val TextSecondaryLight = TextDark3
+val BackgroundLight = BgLightBlue
+val SurfaceLight = CardWhite
+val TextPrimaryLight = DarkBlue
+val TextSecondaryLight = Slate
 
-val SuccessGreen = Green2
-val WarningOrange = Saffron
-val ErrorRed = Red
+val SuccessGreen = GreenText
+val WarningOrange = Color(0xFFF59E0B)
+val ErrorRed = RedText
+val DarkBlue2 = Color(0xFF0F395A)
+val Cyan2 = Color(0xFF007A99)

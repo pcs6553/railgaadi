@@ -17,21 +17,21 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Maroon,
-    secondary = Saffron,
+    primary = DarkBlue,
+    secondary = Cyan,
     tertiary = SuccessGreen,
-    background = Color(0xFF1A0A00),
-    surface = Maroon2,
+    background = Color(0xFF0F172A),
+    surface = Color(0xFF1E293B),
     onPrimary = Color.White,
     onSecondary = Color.White,
     onTertiary = Color.White,
-    onBackground = Cream,
-    onSurface = Cream,
+    onBackground = BgLightBlue,
+    onSurface = BgLightBlue,
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Maroon,
-    secondary = Saffron,
+    primary = DarkBlue,
+    secondary = Cyan,
     tertiary = SuccessGreen,
     background = BackgroundLight,
     surface = SurfaceLight,
@@ -62,7 +62,7 @@ fun RailTrackIndiaTheme(
         SideEffect {
             val window = (view.context as Activity).window
             window.statusBarColor = colorScheme.primary.toArgb()
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false // Dark status bar matches Maroon background
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false // Dark status bar matches DarkBlue background
         }
     }
 
